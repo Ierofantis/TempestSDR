@@ -135,8 +135,9 @@ $(OBJFOLDER)/%.o : %.c $(DEPS)
 	$(CC) -Wall $(foreach d, $(INC), -I$d) $(CFLAGS) $(DEBUGFLAGS) $(COMPILATION_TYPE) -c $< -o $@
 
 # Generate the java header based on the class
-TSDRLibraryNDK.h : ../bin/martin/tempest/core/TSDRLibrary.class 
-	javah -classpath ../bin -o TSDRLibraryNDK.h -jni martin.tempest.core.TSDRLibrary
+TSDRLibraryNDK.h : ../src/martin/tempest/core/TSDRLibrary.java 
+	javac -h . -d ../bin -cp ../src ../src/martin/tempest/core/TSDRLibrary.java
+	mv martin_tempest_core_TSDRLibrary.h TSDRLibraryNDK.h
 
 # If the class is not compiled, do it
 ../bin/martin/tempest/core/TSDRLibrary.class  : ../src/martin/tempest/core/TSDRLibrary.java
